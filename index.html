@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05080c">
+<meta name="description" content="Bússola digital da Divisão 7.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<title>Bússola — Divisão 7</title>
+<style>
+:root{color-scheme:dark;--bg:#05080c;--panel:#0b121a;--cyan:#39d8e8;--gold:#c9a45b;--muted:#82909d;--red:#ff4b55}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 35%,#10202a 0,#070d13 48%,#030609 100%);color:#eef5f7;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;justify-content:center;align-items:center;padding:22px 16px calc(22px + env(safe-area-inset-bottom))}
+.app{width:min(100%,480px);text-align:center}.brand{letter-spacing:.28em;font-size:12px;color:var(--gold);font-weight:700}.subtitle{font-size:10px;letter-spacing:.22em;color:#91a3ad;margin-top:6px}
+.status{display:inline-flex;gap:8px;align-items:center;margin:25px 0 18px;padding:8px 12px;border:1px solid #263a45;border-radius:99px;color:#a8bbc4;font-size:11px;letter-spacing:.08em}.dot{width:7px;height:7px;border-radius:50%;background:#d19a43;box-shadow:0 0 10px #d19a43}
+.compass-wrap{position:relative;width:min(82vw,350px);aspect-ratio:1;margin:0 auto 25px;display:grid;place-items:center}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px solid #31515c;box-shadow:0 0 0 8px #0a151c,0 0 0 9px #203943,0 0 45px #1ab7ce18,inset 0 0 35px #1ab7ce12}
+.ring:before,.ring:after{content:"";position:absolute;inset:13px;border-radius:50%;border:1px solid #1d343e}.ring:after{inset:25px;border-color:#172b34}
+.ticks{position:absolute;inset:7px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#5a7d86 0deg 0.45deg,transparent .45deg 5deg);mask:radial-gradient(circle,transparent 0 83%,#000 83.5% 100%)}
+.cardinal{position:absolute;inset:0;pointer-events:none;font-weight:700;font-size:13px;letter-spacing:.08em;color:#c2d1d5}
+.cardinal span{position:absolute;left:50%;top:8%;transform:translateX(-50%)}.cardinal .e{left:auto;right:8%;top:50%;transform:translateY(-50%)}.cardinal .s{top:auto;bottom:8%;color:#91a1a8}.cardinal .w{left:8%;top:50%;transform:translateY(-50%)}
+.needle{position:absolute;width:100%;height:100%;transition:transform .12s linear;will-change:transform}
+.needle:before{content:"";position:absolute;left:50%;top:15%;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:125px solid var(--red);filter:drop-shadow(0 0 9px #ff4b5570)}
+.needle:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:19px;height:19px;border-radius:50%;background:linear-gradient(135deg,#e9faff,#56747d);border:3px solid #10232b;box-shadow:0 0 0 2px var(--gold)}
+.center{position:absolute;width:7px;height:7px;background:#eafcff;border-radius:50%;z-index:2}
+.readout{margin-top:2px}.degrees{font-size:clamp(52px,14vw,72px);font-weight:300;letter-spacing:-.06em;line-height:1;font-variant-numeric:tabular-nums}.degrees small{font-size:25px;color:var(--cyan);letter-spacing:0}.direction{font-size:17px;letter-spacing:.28em;color:var(--cyan);margin-top:9px;font-weight:600}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 17px}.tile{background:linear-gradient(145deg,#0d1820,#080e14);border:1px solid #1d343e;border-radius:12px;padding:13px}.tile label{display:block;color:var(--muted);font-size:9px;letter-spacing:.16em;margin-bottom:6px}.tile strong{font-size:13px;font-weight:600}
+button{width:100%;border:1px solid #2a6672;border-radius:10px;background:linear-gradient(90deg,#12323b,#10232d);color:#dffaff;padding:14px;font-size:13px;font-weight:700;letter-spacing:.1em;margin-top:8px}
+button:active{transform:scale(.99)}button.secondary{background:#0b1218;border-color:#273a43;color:#aabac1}
+.note{color:#7e9099;font-size:10px;line-height:1.55;margin:16px 8px 0}.footer{margin-top:25px;color:#60737d;font-size:9px;letter-spacing:.18em}
+@media(min-height:780px){.compass-wrap{width:min(78vw,365px)}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="brand">DIVISÃO 7</div><div class="subtitle">CIÊNCIA • TECNOLOGIA • GEOPOLÍTICA</div>
+  <div class="status"><span class="dot" id="dot"></span><span id="statusText">AGUARDANDO SENSOR</span></div>
+  <div class="compass-wrap" aria-label="Rosa dos ventos">
+    <div class="ring"></div><div class="ticks"></div>
+    <div class="cardinal"><span>N</span><span class="e">L</span><span class="s">S</span><span class="w">O</span></div>
+    <div class="needle" id="needle"></div><div class="center"></div>
+  </div>
+  <section class="readout"><div class="degrees"><span id="degrees">— — —</span><small>°</small></div><div class="direction" id="direction">---</div></section>
+  <section class="info">
+    <div class="tile"><label>ORIENTAÇÃO</label><strong id="orientation">Sem leitura</strong></div>
+    <div class="tile"><label>REFERÊNCIA</label><strong id="reference">Norte magnético*</strong></div>
+  </section>
+  <button id="start">ATIVAR BÚSSOLA</button>
+  <button class="secondary" id="calibrate">COMO CALIBRAR</button>
+  <p class="note" id="note">A leitura depende dos sensores do aparelho. Afaste o celular de ímãs, capas magnéticas e objetos metálicos. *A indicação é magnética, não norte verdadeiro.</p>
+  <div class="footer">D7 • INSTRUMENTO DIGITAL</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let lastHeading=null;
+const names=['N','NE','L','SE','S','SO','O','NO'];
+function normalize(v){return ((v%360)+360)%360}
+function setHeading(deg){
+  if(!Number.isFinite(deg)) return;
+  deg=normalize(deg);
+  if(lastHeading!==null){let delta=((deg-lastHeading+540)%360)-180;deg=normalize(lastHeading+delta*.28);}
+  lastHeading=deg;
+  $('degrees').textContent=String(Math.round(deg)).padStart(3,'0');
+  $('direction').textContent=names[Math.round(deg/45)%8];
+  $('needle').style.transform=`rotate(${-deg}deg)`;
+  $('orientation').textContent=names[Math.round(deg/45)%8]+' • '+Math.round(deg)+'°';
+  $('statusText').textContent='SENSOR ATIVO';
+  $('dot').style.background='#49d18d';$('dot').style.boxShadow='0 0 10px #49d18d';
+}
+function handleOrientation(e){
+  if(typeof e.webkitCompassHeading==='number'){setHeading(e.webkitCompassHeading);return;}
+  if(e.absolute && typeof e.alpha==='number'){setHeading(360-e.alpha);return;}
+  $('statusText').textContent='SENSOR SEM REFERÊNCIA ABSOLUTA';
+  $('note').textContent='O navegador forneceu orientação relativa, não uma leitura confiável do norte. Tente outro navegador compatível ou confira se o aparelho possui magnetômetro.';
+}
+async function start(){
+  if(!window.isSecureContext){$('statusText').textContent='REQUER CONEXÃO HTTPS';$('note').textContent='Para acessar os sensores, abra esta aplicação em um endereço HTTPS (ou localhost durante testes).';return;}
+  if(!('DeviceOrientationEvent' in window)){$('statusText').textContent='SENSOR INDISPONÍVEL';$('note').textContent='Este navegador não disponibiliza a API de orientação do dispositivo.';return;}
+  try{
+    if(typeof DeviceOrientationEvent.requestPermission==='function'){
+      const permission=await DeviceOrientationEvent.requestPermission();
+      if(permission!=='granted') throw new Error('Permissão negada');
+    }
+    window.addEventListener('deviceorientationabsolute',handleOrientation,true);
+    window.addEventListener('deviceorientation',handleOrientation,true);
+    $('start').textContent='SENSOR EM EXECUÇÃO';
+    $('statusText').textContent='PROCURANDO LEITURA';
+  }catch(err){$('statusText').textContent='PERMISSÃO NÃO CONCEDIDA';$('note').textContent='Permita o acesso aos sensores nas configurações do navegador e tente novamente.';}
+}
+$('start').addEventListener('click',start);
+$('calibrate').addEventListener('click',()=>{
+  $('note').textContent='Para calibrar, segure o celular e faça movimentos lentos em forma de oito no ar. Depois, afaste-o de ímãs, alto-falantes, suportes magnéticos e estruturas metálicas. A calibração do magnetômetro também pode depender do sistema Android.';
+});
+if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
