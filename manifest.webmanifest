@@ -1,0 +1,14 @@
+{
+  "name": "Bússola Divisão 7",
+  "short_name": "Bússola D7",
+  "description": "Bússola digital da Divisão 7",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05080c",
+  "theme_color": "#05080c",
+  "icons": [
+    {"src":"icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
+  ]
+}
