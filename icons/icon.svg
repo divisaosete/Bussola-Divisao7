@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#05080c"/>
+<circle cx="256" cy="256" r="204" fill="#0b121a" stroke="#c9a45b" stroke-width="7"/>
+<circle cx="256" cy="256" r="183" fill="none" stroke="#39d8e8" stroke-width="3"/>
+<circle cx="256" cy="256" r="158" fill="none" stroke="#294550" stroke-width="3"/>
+<g fill="#dcebef" font-family="Arial,sans-serif" font-size="34" font-weight="bold" text-anchor="middle">
+<text x="256" y="103">N</text><text x="408" y="268">L</text><text x="256" y="431">S</text><text x="104" y="268">O</text>
+</g>
+<path d="M256 122 L302 270 L256 244 L210 270 Z" fill="#ff4b55" stroke="#ffd5d7" stroke-width="4" stroke-linejoin="round"/>
+<path d="M256 390 L210 242 L256 268 L302 242 Z" fill="#39d8e8" stroke="#d8fbff" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="256" cy="256" r="18" fill="#c9a45b" stroke="#f3e2bd" stroke-width="5"/>
+<text x="256" y="486" fill="#c9a45b" font-family="Arial,sans-serif" font-size="25" font-weight="bold" text-anchor="middle" letter-spacing="7">D7</text>
+</svg>
