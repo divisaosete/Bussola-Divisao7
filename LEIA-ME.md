@@ -12,3 +12,5 @@ Aplicativo web instalável (PWA) de bússola digital.
 - A aplicação precisa que o navegador forneça orientação absoluta; quando recebe apenas orientação relativa, avisa em vez de inventar o norte.
 - A indicação é do norte magnético e pode sofrer interferência de ímãs, metais e acessórios magnéticos.
 - O modo offline fica disponível após o primeiro carregamento bem-sucedido.
+
+<!-- Atualização de publicação: execução limpa do GitHub Pages. -->
