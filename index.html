@@ -79,7 +79,13 @@ function headingFromOrientation(e){
 function setHeading(deg){
   if(!Number.isFinite(deg)) return;
   deg=normalize(deg);
-  if(lastHeading!==null){let delta=((deg-lastHeading+540)%360)-180;deg=normalize(lastHeading+delta*.22);}
+  if(lastHeading!==null){
+    // Filtro circular: reduz pequenas oscilações do magnetômetro,
+    // inclusive na passagem entre 359° e 0°, sem inverter o sentido.
+    const delta=((deg-lastHeading+540)%360)-180;
+    if(Math.abs(delta)<0.7) deg=lastHeading;
+    else deg=normalize(lastHeading+delta*.12);
+  }
   lastHeading=deg;
   const rounded=Math.round(deg)%360;
   const direction=names[Math.round(deg/45)%8];
