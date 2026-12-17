@@ -65,8 +65,10 @@ function headingFromOrientation(e){
   const y=-Math.sin(a)*Math.sin(g)+Math.cos(a)*Math.sin(b)*Math.cos(g);
 
   // Com o aparelho perfeitamente horizontal, a projeção fica degenerada.
-  if(Math.hypot(x,y)<1e-6) return normalize(360-e.alpha);
-  return normalize(Math.atan2(x,y)*180/Math.PI);
+  if(Math.hypot(x,y)<1e-6) return normalize(e.alpha);
+  // A convenção dos eixos neste navegador está invertendo leste/oeste.
+  // Inverte o azimute calculado, preservando norte e sul.
+  return normalize(360-normalize(Math.atan2(x,y)*180/Math.PI));
 }
 function setHeading(deg){
   if(!Number.isFinite(deg)) return;
